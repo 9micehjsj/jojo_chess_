@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bizarre Chess • Cinema Edition (4 Files)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="drop-hint">
+  Брось PNG (каток / рука SP) или аниме-звук (.mp3 / .wav / .mp4) сюда!<br />
+  <span>Сохранится автоматически в браузере</span>
+</div>
+<div id="toast"></div>
+<button id="btn-skip">Пропустить ⏭</button>
+
+<!-- Real-time Counter-Dodge / Intercept Banner (7-turn lockout!) -->
+<div id="counter-prompt">
+  <div class="cp-head">⚡ ОКНО ПЕРЕХВАТА! ЗАБЛОКИРУЙ НА 7 ХОДОВ!</div>
+  <div class="cp-sub" id="cp-sub">Соперник применяет ульту...</div>
+  <div class="cp-bar-wrap"><div id="cp-bar"></div></div>
+  <button id="btn-counter-now">🛡️ ПЕРЕХВАТИТЬ! [SPACE]</button>
+</div>
+
+<!-- Backdrops -->
+<div id="kc-void"><canvas id="kc-stars"></canvas></div>
+<div id="edge-vignette"></div>
+
+<!-- Working Ornate Astral Clock -->
+<div id="astral-clock">
+  <svg viewBox="0 0 400 400">
+    <defs>
+      <radialGradient id="clkFace" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="rgba(36,28,60,0.22)" />
+        <stop offset="72%" stop-color="rgba(16,12,32,0.58)" />
+        <stop offset="100%" stop-color="rgba(255,204,70,0.42)" />
+      </radialGradient>
+    </defs>
+    <rect x="188" y="4" width="24" height="14" rx="4" fill="#d4a02c" stroke="#18120a" stroke-width="3" />
+    <circle cx="200" cy="204" r="184" fill="url(#clkFace)" stroke="#ffd43b" stroke-width="6" />
+    <circle cx="200" cy="204" r="172" fill="none" stroke="#8ce8ff" stroke-width="2" stroke-dasharray="3 6" />
+    <g id="ac-ticks"></g>
+    <g id="ac-gear-1" opacity="0.62">
+      <circle cx="200" cy="204" r="98" fill="none" stroke="#ffd43b" stroke-width="8" stroke-dasharray="10 14" />
+      <circle cx="200" cy="204" r="82" fill="none" stroke="#ffd43b" stroke-width="2.5" />
+    </g>
+    <g id="ac-gear-2" opacity="0.54">
+      <circle cx="200" cy="204" r="56" fill="none" stroke="#8ce8ff" stroke-width="7" stroke-dasharray="8 10" />
+      <circle cx="200" cy="204" r="44" fill="none" stroke="#8ce8ff" stroke-width="2" />
+    </g>
+    <g fill="#ffe98a" font-family="Georgia,serif" font-weight="bold" font-size="22" text-anchor="middle" dominant-baseline="central">
+      <text x="200" y="54">XII</text><text x="275" y="74">I</text><text x="330" y="129">II</text>
+      <text x="350" y="204">III</text><text x="330" y="279">IV</text><text x="275" y="334">V</text>
+      <text x="200" y="354">VI</text><text x="125" y="334">VII</text><text x="70" y="279">VIII</text>
+      <text x="50" y="204">IX</text><text x="70" y="129">X</text><text x="125" y="74">XI</text>
+    </g>
+    <g id="ac-hour" transform="rotate(300 200 204)">
+      <path d="M200 218 L192 204 L200 108 L208 204 Z" fill="#ffd43b" stroke="#16100a" stroke-width="2.2" />
+    </g>
+    <g id="ac-min" transform="rotate(60 200 204)">
+      <path d="M200 224 L194 204 L200 62 L206 204 Z" fill="#e8f9ff" stroke="#16100a" stroke-width="2" />
+    </g>
+    <g id="ac-sec" transform="rotate(0 200 204)">
+      <line x1="200" y1="234" x2="200" y2="48" stroke="#ff5566" stroke-width="3.2" stroke-linecap="round" />
+      <circle cx="200" cy="48" r="4.5" fill="#ff5566" />
+    </g>
+    <circle cx="200" cy="204" r="10" fill="#ffae2b" stroke="#16100a" stroke-width="3" />
+    <circle cx="200" cy="204" r="4" fill="#fff" />
+  </svg>
+</div>
+
+<canvas id="fx-screen"></canvas>
+<div id="kc-scanlines"></div>
+<div id="kc-wipe"></div>
+<div id="cutin-banner">
+  <div id="cutin-title">KING CRIMSON</div>
+  <div id="cutin-sub">TIME ERASED</div>
+</div>
+
+<!-- Killer Queen Detonator Thumb -->
+<svg id="kq-thumb-overlay" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="kqtSkin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd4f0" /><stop offset="55%" stop-color="#d691d4" /><stop offset="100%" stop-color="#874294" />
+    </linearGradient>
+    <linearGradient id="kqtGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff8bf" /><stop offset="100%" stop-color="#c98810" />
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="90" fill="rgba(255,115,205,0.22)" stroke="#ffd43b" stroke-width="4" stroke-dasharray="10 6" />
+  <path d="M52 178 L58 92 C60 72,78 62,102 62 L138 64 C156 66,166 80,164 102 L156 178 Z" fill="url(#kqtSkin)" stroke="#2e062c" stroke-width="5" stroke-linejoin="round" />
+  <path d="M90 62 L134 62 L138 112 L90 112 Z" fill="url(#kqtGold)" stroke="#2e062c" stroke-width="4" />
+  <rect x="74" y="96" width="22" height="14" rx="4" fill="#ff2a55" stroke="#2e062c" stroke-width="3" />
+  <g id="kq-thumb-part">
+    <path d="M40 78 C58 58,88 52,106 66 C114 74,108 92,90 96 L56 96 Z" fill="url(#kqtSkin)" stroke="#2e062c" stroke-width="5" stroke-linejoin="round" />
+    <ellipse cx="94" cy="76" rx="9" ry="7" fill="#fff4fb" stroke="#2e062c" stroke-width="2.5" />
+  </g>
+</svg>
+
+<div id="epitaph-frame">
+  <div id="epitaph-badge">
+    <svg viewBox="0 0 60 32" width="38" height="20">
+      <path d="M4 16 Q30 -4 56 16 Q30 36 4 16 Z" fill="#18040c" stroke="#ff2a55" stroke-width="3" />
+      <ellipse cx="30" cy="16" rx="9" ry="9" fill="#47e69b" />
+      <circle cx="30" cy="16" r="4.2" fill="#0d0308" />
+      <circle cx="27.5" cy="13" r="1.8" fill="#fff" />
+    </svg>
+    <span>ЭПИТАФИЯ • ПРОГНОЗ СУДЬБЫ</span>
+  </div>
+</div>
+<svg id="epitaph-eye-center" viewBox="0 0 220 120">
+  <path d="M8 60 Q110 -18 212 60 Q110 138 8 60 Z" fill="#18030c" stroke="#ff2455" stroke-width="6" />
+  <path d="M22 60 Q110 2 198 60 Q110 118 22 60 Z" fill="#091f17" />
+  <circle cx="110" cy="60" r="34" fill="#47e69b" stroke="#144d35" stroke-width="3" />
+  <circle cx="110" cy="60" r="17" fill="#080205" />
+  <circle cx="99" cy="48" r="7" fill="#fff" opacity="0.92" />
+  <circle cx="122" cy="70" r="3.5" fill="#fff" opacity="0.7" />
+</svg>
+
+<div id="ts-dome"></div>
+<div id="reality-stitch"></div>
+<div id="ts-flash"></div>
+
+<!-- Menace Kanji -->
+<svg class="menace-svg" id="m-1" style="left:5%;top:21%;width:52px;" viewBox="0 0 64 64"><path d="M10 16 L46 11 L43 47 L11 51" fill="none" stroke="#180a2b" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path class="m-fill" d="M10 16 L46 11 L43 47 L11 51" fill="none" stroke="#a66bff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 5 L58 13 M44 12 L51 20" stroke="#180a2b" stroke-width="9" stroke-linecap="round"/><path class="m-fill" d="M51 5 L58 13 M44 12 L51 20" stroke="#c394ff" stroke-width="4.5" stroke-linecap="round"/></svg>
+<svg class="menace-svg" id="m-2" style="left:2%;top:35%;width:38px;" viewBox="0 0 64 64"><path d="M10 16 L46 11 L43 47 L11 51" fill="none" stroke="#180a2b" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path class="m-fill" d="M10 16 L46 11 L43 47 L11 51" fill="none" stroke="#9656f0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 5 L58 13 M44 12 L51 20" stroke="#180a2b" stroke-width="9" stroke-linecap="round"/><path class="m-fill" d="M51 5 L58 13 M44 12 L51 20" stroke="#ba82ff" stroke-width="4.5" stroke-linecap="round"/></svg>
+<svg class="menace-svg" id="m-3" style="left:8%;top:50%;width:44px;" viewBox="0 0 64 64"><path d="M10 16 L46 11 L43 47 L11 51" fill="none" stroke="#180a2b" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path class="m-fill" d="M10 16 L46 11 L43 47 L11 51" fill="none" stroke="#a66bff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 5 L58 13 M44 12 L51 20" stroke="#180a2b" stroke-width="9" stroke-linecap="round"/><path class="m-fill" d="M51 5 L58 13 M44 12 L51 20" stroke="#c394ff" stroke-width="4.5" stroke-linecap="round"/></svg>
+
+<div id="app">
+  <!-- Chess.com Live Evaluation Bar -->
+  <div id="eval-bar-wrap" title="Оценка позиции (Chess.com)">
+    <div id="eval-bar-black"></div>
+    <div id="eval-bar-white"></div>
+    <span id="eval-score">0.0</span>
+  </div>
+
+  <div id="board-col">
+    <div class="match-header">
+      <span id="match-header">Tusk vs DIO</span>
+      <span id="ts-banner-pill">⏱ СТОП <span id="ts-pips"></span></span>
+      <span id="kc-banner-pill">👁 <span id="kc-status-txt">ЭПИТАФИЯ</span></span>
+      <span id="kc-erase-pill"><span id="kc-erase-txt">30 СТЕРТОЕ ВРЕМЯ</span> <span id="kc-erase-pips"></span></span>
+      <span id="tusk-act-pill">★ <span id="tusk-act-txt">ACT 1</span></span>
+    </div>
+
+    <div class="player-bar">
+      <div class="p-info">
+        <div class="avatar dio" id="top-av">🧛</div>
+        <div>
+          <div class="p-name">
+            <span id="top-name">Чёрные</span>
+            <span class="char-tag dio" id="top-tag">DIO</span>
+            <span class="mat-badge" id="top-pts"></span>
+          </div>
+          <div class="cap-row" id="top-cap"></div>
+        </div>
+      </div>
+      <div class="clock" id="top-clock">10:00</div>
+    </div>
+
+    <div id="cam-viewport">
+      <div id="cam-rig">
+        <div id="board-surface">
+          <div id="board"></div>
+          <div id="active-spotlight"></div>
+          <canvas id="fx-cracks"></canvas>
+          <canvas id="fx-blood"></canvas>
+          <div id="zone-glow"></div>
+          <div id="zone-frame"></div>
+          <svg id="sha-laser-layer" viewBox="0 0 800 800"></svg>
+          <svg id="epitaph-arrow-layer" viewBox="0 0 800 800"></svg>
+          <div id="pieces-layer"></div>
+          <div id="eval-badge-layer"></div>
+        </div>
+        <div id="knives-layer"></div>
+        <div id="arms-layer"></div>
+        <div id="ts-king-actor">
+          <div class="orange-wings" id="ts-actor-wings"></div>
+          <div class="actor-svg" id="ts-actor-svg"></div>
+        </div>
+        <div id="target-overlay"><div id="target-box"></div></div>
+        <div id="roller-shadow"></div>
+        <div id="wryy-wrap"><div class="wryy-text">WRYYYYYY</div></div>
+        <div id="roller-actor"><div id="roller-media-wrap"></div></div>
+        <div id="king-ghosts"></div>
+        <div id="king-slam-actor">
+          <svg id="halo-outer" viewBox="0 0 220 220">
+            <defs><radialGradient id="hg1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(255,252,215,0.96)"/><stop offset="30%" stop-color="rgba(255,212,68,0.58)"/><stop offset="100%" stop-color="rgba(255,165,20,0)"/></radialGradient></defs>
+            <circle cx="110" cy="110" r="102" fill="url(#hg1)"/>
+            <g fill="rgba(255,232,120,0.8)">
+              <polygon points="110,4 116,72 104,72"/><polygon points="110,216 116,148 104,148"/>
+              <polygon points="4,110 72,104 72,116"/><polygon points="216,110 148,104 148,116"/>
+              <polygon points="34,34 82,78 75,85"/><polygon points="186,34 145,85 138,78"/>
+              <polygon points="34,186 75,135 82,142"/><polygon points="186,186 138,142 145,135"/>
+            </g>
+          </svg>
+          <svg id="halo-inner" viewBox="0 0 180 180">
+            <g fill="rgba(255,248,195,0.88)">
+              <polygon points="90,8 95,58 85,58"/><polygon points="90,172 95,122 85,122"/>
+              <polygon points="8,90 58,85 58,95"/><polygon points="172,90 122,85 122,95"/>
+            </g>
+          </svg>
+          <div id="king-slam-svg"></div>
+        </div>
+        <canvas id="fx-board"></canvas>
+        <div id="fx-callout"></div>
+        <div id="zudoo-wrap"></div>
+        <div id="promo"></div>
+      </div>
+    </div>
+
+    <div class="player-bar">
+      <div class="p-info">
+        <div class="avatar tusk" id="bot-av">💅</div>
+        <div>
+          <div class="p-name">
+            <span id="bot-name">Белые</span>
+            <span class="char-tag tusk" id="bot-tag">TUSK I</span>
+            <span class="mat-badge" id="bot-pts"></span>
+          </div>
+          <div class="cap-row" id="bot-cap"></div>
+        </div>
+      </div>
+      <div class="clock aw" id="bot-clock">10:00</div>
+    </div>
+  </div>
+
+  <aside id="sidebar">
+    <div class="side-head">
+      <div class="brand">
+        <svg width="22" height="22" viewBox="0 0 32 32"><path d="M16 3c-2.6 0-4.7 2.1-4.7 4.7 0 1.4.6 2.7 1.7 3.6-2.3.8-4.1 2.7-4.4 5.2h14.8c-.3-2.5-2.1-4.4-4.4-5.2 1-.9 1.7-2.2 1.7-3.6C20.7 5.1 18.6 3 16 3zM8.5 18.2L7 25.5h18l-1.5-7.3H8.5zM5.5 26.8c-.8 0-1.5.7-1.5 1.5V29h24v-.7c0-.8-.7-1.5-1.5-1.5h-21z" fill="#81b64c"/></svg>
+        <span>Bizarre Chess</span>
+      </div>
+      <span class="brand-tag">ACT 1–4</span>
+    </div>
+
+    <div class="side-tabs">
+      <button class="tab-btn active" data-tab="game">♟ Партия</button>
+      <button class="tab-btn" data-tab="studio">🎨 Кастом / SFX</button>
+    </div>
+
+    <div class="tab-pane active" id="pane-game">
+      <div class="mode-box">
+        <div class="seg">
+          <button class="active" id="mode-pvp">2 игрока</button>
+          <button id="mode-bot">vs Бот</button>
+        </div>
+        <div class="elo-row" id="elo-row">
+          <span>🤖 ELO Бота: <b id="elo-val">1400</b> <small id="elo-lbl">(Клубный)</small></span>
+          <input type="range" id="elo-slider" min="100" max="3200" step="50" value="1400" />
+        </div>
+        <div class="char-pick-row">
+          <div class="cp-box">
+            <span>Белые:</span>
+            <select id="sel-char-w">
+              <option value="tusk" selected>💅 Tusk (ACT 1→4)</option>
+              <option value="kq">💣 Killer Queen</option>
+              <option value="kc">👁 King Crimson</option>
+              <option value="sp">⭐ Star Platinum</option>
+              <option value="dio">🧛 DIO</option>
+            </select>
+          </div>
+          <div class="cp-box">
+            <span>Чёрные:</span>
+            <select id="sel-char-b">
+              <option value="dio" selected>🧛 DIO</option>
+              <option value="tusk">💅 Tusk (ACT 1→4)</option>
+              <option value="kq">💣 Killer Queen</option>
+              <option value="kc">👁 King Crimson</option>
+              <option value="sp">⭐ Star Platinum</option>
+            </select>
+          </div>
+        </div>
+        <div class="opts">
+          <label><input type="checkbox" id="chk-inf" checked /> ∞ Безлимит</label>
+          <label><input type="checkbox" id="chk-bot-sk" checked /> Бот со скиллами</label>
+        </div>
+      </div>
+
+      <!-- Last Move Evaluation Banner (Chess.com style) -->
+      <div id="eval-banner">
+        <span class="ev-dot" id="ev-dot">★</span>
+        <span id="ev-text">Сделайте первый ход — оценка Chess.com активна</span>
+      </div>
+
+      <div class="skills-box" id="skills-box"></div>
+
+      <div id="status-bar">
+        <div><span id="status-dot"></span><span id="status-text">Ход белых</span></div>
+        <span style="font-size:11px;color:#8e8999;" id="move-num-label">Ход 1</span>
+      </div>
+
+      <div id="moves-scroll">
+        <div class="empty-moves" id="empty-moves">
+          Жми <b>Тест</b> — 6 сцен: <b>Tusk / KQ / Stray Cat / KC / SP / DIO</b>!<br />
+          Все ходы и скиллы оцениваются как на <b>Chess.com</b>!
+        </div>
+        <div id="moves-list"></div>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="pane-studio">
+      <div id="studio-scroll">
+        <div class="card">
+          <div class="vol-row">
+            <span>🔊 Громкость</span>
+            <input type="range" id="vol-slider" min="0" max="1" step="0.02" value="0.9" />
+            <span id="vol-val">90%</span>
+          </div>
+        </div>
+        <div class="card" id="sfx-bank-card">
+          <div class="card-title"><span>🎧 Аниме-звуки (.mp3 / sfx/)</span><span>авто</span></div>
+          <div id="sfx-slots-list"></div>
+          <input type="file" id="sfx-slot-input" accept="audio/*,video/*" hidden />
+        </div>
+        <div class="card" id="roller-card">
+          <div class="card-title"><span>🚜 Каток DIO (PNG)</span><span id="rr-img-status">встроенный</span></div>
+          <div class="prev-box" id="rr-prev"></div>
+          <div class="btn-row">
+            <button class="mbtn gold flex1" id="btn-rr-img">Загрузить PNG</button>
+            <button class="mbtn del" id="btn-rr-img-reset" disabled>↺</button>
+          </div>
+          <input type="file" id="rr-img-input" accept="image/*" hidden />
+        </div>
+        <div class="card" id="arm-card">
+          <div class="card-title"><span>💪 Рука SP (PNG)</span><span id="sp-img-status">аниме v2</span></div>
+          <div class="prev-box" id="sp-prev"></div>
+          <div class="btn-row">
+            <button class="mbtn gold flex1" id="btn-sp-img">Загрузить PNG</button>
+            <button class="mbtn del" id="btn-sp-img-reset" disabled>↺</button>
+          </div>
+          <input type="file" id="sp-img-input" accept="image/*" hidden />
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button class="tbtn demo" id="btn-demo" title="Тест 6 сцен (Tusk / KQ / SC / KC / SP / DIO)">Тест</button>
+      <button class="tbtn" id="btn-flip" title="Перевернуть (F)">⇄</button>
+      <button class="tbtn" id="btn-undo" title="Отмена (Z)">↶</button>
+      <button class="tbtn" id="btn-sound" title="Звук">🔊</button>
+      <button class="tbtn new" id="btn-new" title="Новая партия">+</button>
+    </div>
+  </aside>
+</div>
+
+<!-- Post-Game Chess.com Accuracy Review Modal -->
+<div id="modal">
+  <div class="mcard" id="mcard">
+    <div class="mhead">
+      <div class="mtitle" id="mtitle">Победа!</div>
+      <div class="mreason" id="mreason">Мат</div>
+    </div>
+    <div class="acc-wrap">
+      <div class="acc-col">
+        <div class="acc-lbl">Белые</div>
+        <div class="acc-num white" id="acc-w">92.4</div>
+        <div class="acc-sub" id="acc-w-stats"></div>
+      </div>
+      <div class="acc-div">Точность</div>
+      <div class="acc-col">
+        <div class="acc-lbl">Чёрные</div>
+        <div class="acc-num black" id="acc-b">84.1</div>
+        <div class="acc-sub" id="acc-b-stats"></div>
+      </div>
+    </div>
+    <div class="mbody">
+      <button class="b-go" id="btn-rematch">Новая партия</button>
+      <button class="b-sec" id="btn-view">Посмотреть доску</button>
+    </div>
+  </div>
+</div>
+
+<!-- 4-File GitHub Architecture -->
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
