@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Bizarre Chess • Cinema Edition (4 Files)</title>
+  <title>Bizarre Chess • Cinema Edition</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -129,7 +129,7 @@
 
 <div id="app">
   <!-- Chess.com Live Evaluation Bar -->
-  <div id="eval-bar-wrap" title="Оценка позиции (Chess.com)">
+  <div id="eval-bar-wrap" title="Оценка позиции">
     <div id="eval-bar-black"></div>
     <div id="eval-bar-white"></div>
     <span id="eval-score">0.0</span>
@@ -137,11 +137,11 @@
 
   <div id="board-col">
     <div class="match-header">
-      <span id="match-header">Tusk vs DIO</span>
+      <span id="match-header">Tusk ACT 4 vs DIO</span>
       <span id="ts-banner-pill">⏱ СТОП <span id="ts-pips"></span></span>
       <span id="kc-banner-pill">👁 <span id="kc-status-txt">ЭПИТАФИЯ</span></span>
       <span id="kc-erase-pill"><span id="kc-erase-txt">30 СТЕРТОЕ ВРЕМЯ</span> <span id="kc-erase-pips"></span></span>
-      <span id="tusk-act-pill">★ <span id="tusk-act-txt">ACT 1</span></span>
+      <span id="tusk-act-pill">★ <span id="tusk-act-txt">ACT 4</span></span>
     </div>
 
     <div class="player-bar">
@@ -212,11 +212,11 @@
 
     <div class="player-bar">
       <div class="p-info">
-        <div class="avatar tusk" id="bot-av">💅</div>
+        <div class="avatar tusk" id="bot-av">👑</div>
         <div>
           <div class="p-name">
             <span id="bot-name">Белые</span>
-            <span class="char-tag tusk" id="bot-tag">TUSK I</span>
+            <span class="char-tag tusk" id="bot-tag">TUSK 4</span>
             <span class="mat-badge" id="bot-pts"></span>
           </div>
           <div class="cap-row" id="bot-cap"></div>
@@ -232,7 +232,7 @@
         <svg width="22" height="22" viewBox="0 0 32 32"><path d="M16 3c-2.6 0-4.7 2.1-4.7 4.7 0 1.4.6 2.7 1.7 3.6-2.3.8-4.1 2.7-4.4 5.2h14.8c-.3-2.5-2.1-4.4-4.4-5.2 1-.9 1.7-2.2 1.7-3.6C20.7 5.1 18.6 3 16 3zM8.5 18.2L7 25.5h18l-1.5-7.3H8.5zM5.5 26.8c-.8 0-1.5.7-1.5 1.5V29h24v-.7c0-.8-.7-1.5-1.5-1.5h-21z" fill="#81b64c"/></svg>
         <span>Bizarre Chess</span>
       </div>
-      <span class="brand-tag">ACT 1–4</span>
+      <span class="brand-tag">8 STANDS</span>
     </div>
 
     <div class="side-tabs">
@@ -254,7 +254,10 @@
           <div class="cp-box">
             <span>Белые:</span>
             <select id="sel-char-w">
-              <option value="tusk" selected>💅 Tusk (ACT 1→4)</option>
+              <option value="tusk4" selected>👑 Tusk ACT 4</option>
+              <option value="tusk3">🌀 Tusk ACT 3</option>
+              <option value="tusk2">💅 Tusk ACT 2</option>
+              <option value="tusk1">🌸 Tusk ACT 1</option>
               <option value="kq">💣 Killer Queen</option>
               <option value="kc">👁 King Crimson</option>
               <option value="sp">⭐ Star Platinum</option>
@@ -265,7 +268,10 @@
             <span>Чёрные:</span>
             <select id="sel-char-b">
               <option value="dio" selected>🧛 DIO</option>
-              <option value="tusk">💅 Tusk (ACT 1→4)</option>
+              <option value="tusk4">👑 Tusk ACT 4</option>
+              <option value="tusk3">🌀 Tusk ACT 3</option>
+              <option value="tusk2">💅 Tusk ACT 2</option>
+              <option value="tusk1">🌸 Tusk ACT 1</option>
               <option value="kq">💣 Killer Queen</option>
               <option value="kc">👁 King Crimson</option>
               <option value="sp">⭐ Star Platinum</option>
@@ -278,10 +284,9 @@
         </div>
       </div>
 
-      <!-- Last Move Evaluation Banner (Chess.com style) -->
       <div id="eval-banner">
         <span class="ev-dot" id="ev-dot">★</span>
-        <span id="ev-text">Сделайте первый ход — оценка Chess.com активна</span>
+        <span id="ev-text">Оценка ходов и скиллов Chess.com активна</span>
       </div>
 
       <div class="skills-box" id="skills-box"></div>
@@ -293,8 +298,7 @@
 
       <div id="moves-scroll">
         <div class="empty-moves" id="empty-moves">
-          Жми <b>Тест</b> — 6 сцен: <b>Tusk / KQ / Stray Cat / KC / SP / DIO</b>!<br />
-          Все ходы и скиллы оцениваются как на <b>Chess.com</b>!
+          Жми <b>Тест</b> — сцены: <b>Tusk 4 / Tusk 3 / KQ / Stray Cat / KC / SP / DIO</b>!
         </div>
         <div id="moves-list"></div>
       </div>
@@ -336,7 +340,7 @@
     </div>
 
     <div class="toolbar">
-      <button class="tbtn demo" id="btn-demo" title="Тест 6 сцен (Tusk / KQ / SC / KC / SP / DIO)">Тест</button>
+      <button class="tbtn demo" id="btn-demo" title="Тест сцен">Тест</button>
       <button class="tbtn" id="btn-flip" title="Перевернуть (F)">⇄</button>
       <button class="tbtn" id="btn-undo" title="Отмена (Z)">↶</button>
       <button class="tbtn" id="btn-sound" title="Звук">🔊</button>
@@ -345,7 +349,6 @@
   </aside>
 </div>
 
-<!-- Post-Game Chess.com Accuracy Review Modal -->
 <div id="modal">
   <div class="mcard" id="mcard">
     <div class="mhead">
@@ -355,13 +358,13 @@
     <div class="acc-wrap">
       <div class="acc-col">
         <div class="acc-lbl">Белые</div>
-        <div class="acc-num white" id="acc-w">92.4</div>
+        <div class="acc-num white" id="acc-w">100.0%</div>
         <div class="acc-sub" id="acc-w-stats"></div>
       </div>
       <div class="acc-div">Точность</div>
       <div class="acc-col">
         <div class="acc-lbl">Чёрные</div>
-        <div class="acc-num black" id="acc-b">84.1</div>
+        <div class="acc-num black" id="acc-b">100.0%</div>
         <div class="acc-sub" id="acc-b-stats"></div>
       </div>
     </div>
@@ -372,7 +375,6 @@
   </div>
 </div>
 
-<!-- 4-File GitHub Architecture -->
 <script src="engine.js"></script>
 <script src="game.js"></script>
 </body>
